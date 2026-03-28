@@ -1,0 +1,17 @@
+{% extends 'blog/base.html' %}
+{% block title %}Список категорій{% endblock %}
+{% block content %}
+<h1 class="mb-3">Список категорій</h1>
+
+<ul class="list-group mb-3">
+    {% for category in categories %}
+        <li class="list-group-item">
+            <strong>{{ category.name }}</strong> — {{ category.description }}
+        </li>
+    {% empty %}
+        <li class="list-group-item text-muted">Категорій ще немає</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'category_create' %}" class="btn btn-success">Додати категорію</a>
+{% endblock %}
